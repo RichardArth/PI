@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Fale Conosco - World Sneakers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        <a href="index.html" class="logo">World<span>Sneakers</span></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="sobre.html">Empresa</a></li>
+                <li><a href="contato.html" class="active">Contato</a></li>
+                <li><a href="login.html">Conta</a></li>
+            </ul>
+        </nav>
+        <a href="carrinho.html" class="carrinho-icon">🛒 <span class="count" id="carrinho-count">0</span></a>
+    </div>
+
+    <div class="container contato-wrapper">
+        <div class="form-box">
+            <h2 class="titulo-pagina">Entre em Contato</h2>
+            
+            <form class="form-contato" onsubmit="enviarContato(event)">
+                <div class="input-group">
+                    <div class="input-single">
+                        <label>Seu Nome</label>
+                        <input type="text" placeholder="Ex: João Silva" required>
+                    </div>
+                    <div class="input-single">
+                        <label>Seu E-mail</label>
+                        <input type="email" placeholder="Ex: joao@email.com" required>
+                    </div>
+                </div>
+
+                <div class="input-single">
+                    <label>Assunto</label>
+                    <input type="text" placeholder="Dúvida, Troca, Sugestão..." required>
+                </div>
+
+                <div class="input-single">
+                    <label>Mensagem</label>
+                    <textarea rows="5" placeholder="Escreva sua mensagem aqui..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn">Enviar Mensagem</button>
+            </form>
+
+            <div class="contato-info">
+                <p>📍 Santo Amaro, São Paulo - SP</p>
+                <p>📞 (11) 99999-0000</p>
+                <p>📧 contato@worldsneakers.com</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col"><h3>World Sneakers</h3><p>Santo Amaro, São Paulo</p></div>
+            <div class="footer-col"><h3>Links</h3><ul><li><a href="produtos.html">Loja</a></li></ul></div>
+        </div>
+        <div class="copyright"><p>&copy; <span id="ano-atual">2025</span> World Sneakers.</p></div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

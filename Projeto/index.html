@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Sneakers | Início</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        <a href="index.html" class="logo">World<span>Sneakers</span></a>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Início</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="sobre.html">Empresa</a></li>
+                <li><a id="menu-login" href="login.html">Conta</a></li>
+                <li><a id="menu-perfil" href="perfil.html" style="display:none;">Meu Perfil</a></li>
+                <li><a id="menu-logout" href="#" style="display:none;" onclick="localStorage.removeItem('ws_logado'); window.location.href='index.html'">Sair</a></li>
+                <li><a href="admin.html" style="color: #dc3545;">Admin</a></li>
+            </ul>
+        </nav>
+
+        <a href="carrinho.html" class="carrinho-icon">
+            🛒 <span class="count" id="carrinho-count">0</span>
+        </a>
+    </div>
+
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+        <div style="flex:1; min-width:300px;">
+            <h1 style="font-size:3.5rem; line-height:1.2; margin-bottom:20px;">Estilo Urbano<br><span style="color:var(--cor-primaria)">Sem Limites.</span></h1>
+            <p style="margin-bottom:30px; font-size:1.1rem; color:#666;">Os lançamentos mais exclusivos do mundo sneakerhead você encontra aqui. Originalidade e conforto em cada passo.</p>
+            <a href="produtos.html" class="btn" style="display:inline-block; width:auto;">Ver Coleção</a>
+        </div>
+        <div style="flex:1; min-width:300px; text-align:center;">
+            <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600" style="width:100%; max-width:500px; border-radius:20px; transform: rotate(-5deg);">
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>World Sneakers</h3>
+                <p>SIA Trecho 5, Guará<br>Santo Amaro - SP</p>
+            </div>
+            <div class="footer-col">
+                <h3>Links Úteis</h3>
+                <ul>
+                    <li><a href="produtos.html">Lançamentos</a></li>
+                    <li><a href="sobre.html">Quem Somos</a></li>
+                    <li><a href="contato.html">Trabalhe Conosco</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Ajuda</h3>
+                <ul>
+                    <li><a href="#">Trocas e Devoluções</a></li>
+                    <li><a href="#">Guia de Tamanhos</a></li>
+                    <li><a href="#">Status do Pedido</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Pagamento</h3>
+                <p>Aceitamos PIX, Boleto e Cartões.</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; <span id="ano-atual">2025</span> World Sneakers. </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

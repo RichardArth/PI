@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalhes do Produto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">World<span>Sneakers</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="produtos.html" class="active">Produtos</a></li>
+                <li><a href="sobre.html">Empresa</a></li>
+                <li><a href="contato.html">Contato</a></li>
+                <li><a href="login.html">Minha Conta</a></li>
+            </ul>
+        </nav>
+        <a href="carrinho.html" class="carrinho-icon">🛒 <span id="carrinho-count">0</span></a>
+    </div>
+
+    <div class="container" id="detalhe-produto">
+        <div class="detalhe-row">
+            <div class="detalhe-img">
+                <img id="img-detalhe" src="" alt="Tênis">
+            </div>
+            <div class="detalhe-info">
+                <p>Home / Tênis</p>
+                <h1 id="nome-detalhe">Carregando...</h1>
+                <h4 id="preco-detalhe">R$ 0,00</h4>
+                <select style="padding:10px; margin-bottom:20px; border:1px solid #ccc;">
+                    <option>Selecione o Tamanho</option>
+                    <option>39</option>
+                    <option>40</option>
+                    <option>41</option>
+                    <option>42</option>
+                </select>
+                <br>
+                <button id="btn-add-carrinho" class="btn">Adicionar ao Carrinho</button>
+                <h3 style="margin-top:30px;">Detalhes do Produto</h3>
+                <br>
+                <p id="desc-detalhe">Descrição...</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2024 World Sneakers</footer>
+    <script src="script.js"></script>
+</body>
+</html>

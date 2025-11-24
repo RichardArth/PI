@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrinho - World Sneakers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        <a href="index.html" class="logo">World<span>Sneakers</span></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="container">
+        <h2 class="titulo-pagina">Finalizar Pedido</h2>
+        
+        <div class="carrinho-layout">
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Nome</th>
+                            <th>Preço</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="itens-carrinho">
+                        </tbody>
+                </table>
+            </div>
+
+            <div class="resumo-carrinho">
+                <div class="form-pagamento">
+                    <h3>📍 Endereço de Entrega</h3>
+                    
+                    <div class="form-group">
+                        <label>Nome completo do destinatário</label>
+                        <input type="text" id="nome-destinatario" placeholder="Como no documento" required>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-single">
+                            <label>CEP</label>
+                            <input type="text" id="cep" placeholder="00000-000" maxlength="9" required>
+                        </div>
+                        <div class="input-single">
+                            <button type="button" class="btn cep-btn" onclick="buscarCep()" style="margin-top:25px; padding:10px;">Buscar CEP</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Endereço</label>
+                        <input type="text" id="endereco" placeholder="Rua, Avenida, etc." required>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-single">
+                            <label>Número</label>
+                            <input type="text" id="numero" placeholder="123" required>
+                        </div>
+                        <div class="input-single">
+                            <label>Complemento</label>
+                            <input type="text" id="complemento" placeholder="Apto, Bloco, etc.">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Bairro</label>
+                        <input type="text" id="bairro" placeholder="Bairro" required>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-single">
+                            <label>Cidade</label>
+                            <input type="text" id="cidade" placeholder="Cidade" required>
+                        </div>
+                        <div class="input-single">
+                            <label>Estado</label>
+                            <input type="text" id="estado" placeholder="UF" maxlength="2" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Telefone para contato</label>
+                        <input type="tel" id="telefone" placeholder="(11) 99999-9999" required>
+                    </div>
+
+                    <hr style="margin:20px 0;">
+
+                    <h3>📦 Opções de Entrega</h3>
+                    <div class="opcoes-entrega">
+                        <div class="opcao-entrega selecionada" onclick="selecionarEntrega('padrao', 15.90)">
+                            <input type="radio" name="entrega" id="entrega-padrao" checked>
+                            <label for="entrega-padrao">
+                                <strong>Entrega Padrão</strong>
+                                <span>3-5 dias úteis</span>
+                                <span class="preco-entrega">R$ 15,90</span>
+                            </label>
+                        </div>
+                        <div class="opcao-entrega" onclick="selecionarEntrega('expressa', 29.90)">
+                            <input type="radio" name="entrega" id="entrega-expressa">
+                            <label for="entrega-expressa">
+                                <strong>Entrega Expressa</strong>
+                                <span>1-2 dias úteis</span>
+                                <span class="preco-entrega">R$ 29,90</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <hr style="margin:20px 0;">
+
+                    <h3>💳 Forma de Pagamento</h3>
+                    <div class="pagamento-opcoes">
+                        <div id="pag-pix" class="pagamento-card" onclick="selecionarPagamento('pix')">
+                            💠 PIX<br>
+                            <small>5% de desconto</small>
+                        </div>
+                        <div id="pag-card" class="pagamento-card" onclick="selecionarPagamento('card')">
+                            💳 Cartão<br>
+                            <small>Até 12x</small>
+                        </div>
+                        <div id="pag-bol" class="pagamento-card" onclick="selecionarPagamento('bol')">
+                            📄 Boleto<br>
+                            <small>À vista</small>
+                        </div>
+                    </div>
+                    
+                    <div class="resumo-valores">
+                        <div class="linha-valor">
+                            <span>Subtotal:</span>
+                            <span>R$ <span id="subtotal">0.00</span></span>
+                        </div>
+                        <div class="linha-valor">
+                            <span>Frete:</span>
+                            <span>R$ <span id="frete-valor">15.90</span></span>
+                        </div>
+                        <div class="linha-valor" id="desconto-pix" style="display:none; color:green;">
+                            <span>Desconto PIX:</span>
+                            <span>-R$ <span id="valor-desconto">0.00</span></span>
+                        </div>
+                        <hr>
+                        <div class="linha-valor total">
+                            <span>Total:</span>
+                            <span>R$ <span id="total-final">0.00</span></span>
+                        </div>
+                    </div>
+
+                    <button class="btn" onclick="finalizarCompra()" style="margin-top:20px;">FINALIZAR COMPRA</button>
+                    <p style="font-size:12px; color:#777; margin-top:10px; text-align:center;">Necessário login para finalizar.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

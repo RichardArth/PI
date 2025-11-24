@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - World Sneakers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <a href="index.html" class="logo">World<span>Sneakers</span></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="sobre.html">Empresa</a></li>
+                <li><a href="contato.html">Contato</a></li>
+                <li><a id="menu-login" href="login.html">Conta</a></li>
+                <li><a id="menu-perfil" href="perfil.html" style="display:none;" class="active">Meu Perfil</a></li>
+                <li><a id="menu-logout" href="#" style="display:none;" onclick="localStorage.removeItem('ws_logado'); window.location.href='index.html'">Sair</a></li>
+                <li><a href="admin.html" style="color: #dc3545;">Admin</a></li>
+            </ul>
+        </nav>
+        <a href="carrinho.html" class="carrinho-icon">
+            🛒 <span class="count" id="carrinho-count">0</span>
+        </a>
+    </div>
+
+    <div class="container">
+        <h1 class="titulo-pagina">Meu Perfil</h1>
+
+        <div class="admin-content">
+            <form id="form-perfil" onsubmit="salvarPerfil(event)">
+                <div style="text-align:center; margin-bottom:20px;">
+                    <img id="foto-perfil" src="https://via.placeholder.com/120" style="width:120px;height:120px;border-radius:50%;object-fit:cover;">
+                    <br><br>
+                    <input type="file" id="perfil-img" accept="image/*" onchange="previewFoto()">
+                </div>
+
+                <div class="form-group">
+                    <label>Nome:</label>
+                    <input type="text" id="perfil-nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="perfil-email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Telefone:</label>
+                    <input type="text" id="perfil-telefone" placeholder="(xx) xxxxx-xxxx">
+                </div>
+
+                <div class="form-group">
+                    <label>Senha:</label>
+                    <input type="password" id="perfil-senha" required>
+                </div>
+
+                <button class="btn" type="submit">Salvar Perfil</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>World Sneakers</h3>
+                <p>Seu site completo de tênis.</p>
+            </div>
+        </div>
+        <p class="copyright">© <span id="ano-atual"></span> World Sneakers</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <script>
+        function previewFoto() {
+            const file = document.getElementById('perfil-img').files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('foto-perfil').src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function salvarPerfil(event) {
+            event.preventDefault();
+
+            const dados = {
+                img: document.getElementById('foto-perfil').src,
+                nome: document.getElementById('perfil-nome').value,
+                email: document.getElementById('perfil-email').value,
+                telefone: document.getElementById('perfil-telefone').value,
+                senha: document.getElementById('perfil-senha').value
+            };
+
+            localStorage.setItem('ws_perfil', JSON.stringify(dados));
+
+            mostrarNotificacao("Perfil atualizado com sucesso!");
+        }
+
+        function carregarPerfil() {
+            const dados = JSON.parse(localStorage.getItem('ws_perfil'));
+            if (!dados) return;
+
+            document.getElementById('foto-perfil').src = dados.img || "https://via.placeholder.com/120";
+            document.getElementById('perfil-nome').value = dados.nome || "";
+            document.getElementById('perfil-email').value = dados.email || "";
+            document.getElementById('perfil-telefone').value = dados.telefone || "";
+            document.getElementById('perfil-senha').value = dados.senha || "";
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            carregarPerfil();
+            protegerMenu();
+            atualizarContador();
+            atualizarAno();
+        });
+    </script>
+</body>
+</html>
